@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS - WEB I</title>
+</head>
+<body>
+    <div>
+        <h1 onmouseover="passouPorCima()">Olá aperte-me...</h1>
+
+        <button onclick="desejaIrMesmo()">Clique aqui!</button>
+
+        <marquee ondblclick="pegaNome()">"clique duas vezes em mim"</marquee>
+
+        <h2 id="local-nome"></h2>
+
+        <input type="color" name="cor" id="cor" onchange="mudaCor()">
+
+        <input type="password" name="senha" id="senha">
+
+        <button id="mostrar" onclick="mostrarSenha()">Mostrar senha</button>
+    </div>
+    <script>
+        const caixaSenha = document.getElementById("senha");
+        const btnMostrar = document.getElementById("mostrar");
+        const btncor = document.getElementById("cor");
+
+
+        //alert("Opa, eu sou um script!")
+
+        //confirm("deseja continuar?")
+
+        //prompt("escreva o seu nome:")
+
+        function passouPorCima() {
+            alert("pabens pazou!")
+        }
+
+        function desejaIrMesmo() {
+            if(confirm("deseja receber seu prêmio?")){
+                window.location.href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            } else{
+                alert("ah... que pena")
+            }
+        }
+
+        function pegaNome() {
+            let none = ""
+
+            none = prompt("digite seu nome:")
+
+            console.log(nome)
+
+            document.getElementById("local-nome").innerHTML = nome;
+        }
+
+        function mudaCor() {
+            console.log(btncor.value)
+
+            document.body.style.backgroundColor = btncor.value
+        }
+
+        function mostrarSenha() {
+            if(caixaSenha.type == "password"){
+                caixaSenha.type = "text"
+                btnMostrar.innerHTML = "esconder senha"
+            } else{
+                caixaSenha.type = "password"
+                btnMostrar.innerHTML = "mostrar senha"
+            }
+        }
+    </script>
+</body>
+</html>
